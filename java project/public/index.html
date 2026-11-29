@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electricity Bill Calculation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Electricity Bill<br>Calculation System</h1>
+    <p class="lede">Enter the two meter readings and pick the connection type. The bill is worked out slab by slab by the Java backend.</p>
+  </header>
+
+  <div class="layout">
+
+    <form class="entry" id="entry" autocomplete="off">
+
+      <fieldset class="block">
+        <legend>Connection type</legend>
+        <div class="seg">
+          <label><input type="radio" name="type" value="domestic" checked><span>Domestic</span></label>
+          <label><input type="radio" name="type" value="commercial"><span>Commercial</span></label>
+          <label><input type="radio" name="type" value="industrial"><span>Industrial</span></label>
+        </div>
+      </fieldset>
+
+      <div class="block">
+        <h2>Consumer</h2>
+        <div class="pair">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Ravi Kumar">
+          </div>
+          <div>
+            <label for="cid">Consumer number</label>
+            <input id="cid" type="text" placeholder="EB-102345">
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Meter readings</h2>
+        <div class="readings">
+          <div class="reading">
+            <label for="prev">Previous</label>
+            <input id="prev" type="number" min="0" inputmode="numeric" value="0">
+          </div>
+          <div class="reading">
+            <label for="curr">Current</label>
+            <input id="curr" type="number" min="0" inputmode="numeric" value="0">
+          </div>
+          <div class="used">
+            <span class="lbl">Used</span>
+            <output id="used" for="prev curr">0 units</output>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="go">Calculate bill</button>
+          <button type="button" class="clear" id="reset">Clear</button>
+        </div>
+        <p id="msg" class="msg" role="alert"></p>
+      </div>
+
+      <div class="block">
+        <h2 id="ratesTitle">Domestic rates (₹ per unit)</h2>
+        <table class="rates" id="tariff"></table>
+      </div>
+
+    </form>
+
+    <aside class="slip" aria-live="polite">
+      <div id="bill">
+        <div class="slip-head"><span>Bill slip</span></div>
+        <p class="hint">Your bill prints here once you calculate.</p>
+        <div class="blank"></div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
